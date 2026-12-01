@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>INFERENCE FLOOR</title>
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="ui">
+    <header id="top">
+      <div class="brand">
+        <h1>INFERENCE FLOOR</h1>
+        <p>A Living AI Infrastructure Simulation</p>
+      </div>
+      <div class="clock">
+        <span id="clock-read">08:00</span>
+        <button id="pause" type="button">Pause</button>
+      </div>
+      <div class="tools">
+        <div class="seg" id="day-seg">
+          <button type="button" data-day="day">Day</button>
+          <button type="button" data-day="auto" class="on">Auto</button>
+          <button type="button" data-day="night">Night</button>
+        </div>
+        <button id="sound-btn" type="button">Sound off</button>
+        <button id="cam-reset" type="button">Reset view</button>
+        <button id="quality-btn" type="button">High</button>
+      </div>
+    </header>
+    <div id="sound-pop" hidden>
+      <label>Master <input id="vol" type="range" min="0" max="1" step="0.01" value="0.72" /></label>
+      <label>Compute <input data-room="compute" type="range" min="0" max="1" step="0.01" value="1" /></label>
+      <label>NOC <input data-room="noc" type="range" min="0" max="1" step="0.01" value="1" /></label>
+      <label>Research <input data-room="research" type="range" min="0" max="1" step="0.01" value="1" /></label>
+      <label>Plant <input data-room="power" type="range" min="0" max="1" step="0.01" value="1" /></label>
+    </div>
+    <footer id="bottom">
+      <div id="rooms">
+        <button type="button" data-room="compute">Compute</button>
+        <button type="button" data-room="noc">NOC</button>
+        <button type="button" data-room="research">Research</button>
+        <button type="button" data-room="power">Plant</button>
+      </div>
+      <div id="status">
+        <span class="dot"></span>
+        <span id="st-mode">OPERATIONAL</span>
+        <span id="st-it">IT 0 kW</span>
+        <span id="st-tok">0 tok/s</span>
+        <span id="st-pue">PUE 1.00</span>
+        <span id="st-temp">Hall 22 °C</span>
+      </div>
+      <div class="tools">
+        <div class="seg" id="viz-seg">
+          <button type="button" data-viz="gpu" class="on">GPU</button>
+          <button type="button" data-viz="network">Network</button>
+        </div>
+        <select id="cluster">
+          <option value="all">All clusters</option>
+          <option value="LLM Inference Cluster">Inference</option>
+          <option value="Model Serving Cluster">Serving</option>
+          <option value="Embedding Workloads">Embedding</option>
+          <option value="GPU Compute Cluster">Compute</option>
+          <option value="Model Evaluation Cluster">Evaluation</option>
+          <option value="Staging">Staging</option>
+        </select>
+      </div>
+    </footer>
+    <aside id="panel"></aside>
+    <p id="hint">Drag to orbit · Scroll to zoom · Shift-drag to pan · Click a room, rack, or person</p>
+  </div>
+  <pre id="err" hidden></pre>
+  <script>
+    function showBootError(error) {
+      const node = document.getElementById('err');
+      node.hidden = false;
+      const text = error && error.stack ? error.stack : String(error);
+      node.textContent = (node.textContent ? node.textContent + '\n' : '') + text;
+    }
+    window.addEventListener('error', (event) => showBootError(event.error || event.message));
+    window.addEventListener('unhandledrejection', (event) => showBootError(event.reason));
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
